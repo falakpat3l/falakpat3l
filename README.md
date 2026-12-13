@@ -1,5 +1,7 @@
 <!-- Made by folio/build.py from folio/profile.json. Edit those, then run: python3 folio/build.py -->
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/folio/pulse-dark.svg" /><img src="assets/folio/pulse-light.svg" alt="A pulse line: two heartbeats (medicine) that turn into walking steps (machine)" width="744" /></picture></p>
+
 <p align="center">
   <a href="https://falakpatel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/folio/link-web-dark.png" /><img src="assets/folio/link-web-light.png" alt="Website" width="104" /></picture></a>
   <a href="https://linkedin.com/in/falak-pat3l"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/folio/link-linkedin-dark.png" /><img src="assets/folio/link-linkedin-light.png" alt="LinkedIn" width="112" /></picture></a>

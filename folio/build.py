@@ -372,6 +372,50 @@ def draw_row(p, theme, w, narrow):
 
 # ---------------------------------------------------------------- README
 
+# ---------------------------------------------------------------- pulse line
+
+PULSE = ("M0 78 H40 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H290 q15 -12 30 0 h16 l6 9 l9 -66 "
+         "l9 80 l7 -23 h24 q26 -20 52 0 H520 v-34 h40 v34 h44 v-34 h48 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 "
+         "v-34 h52 v34 h40 H984")
+
+
+def pulse_svg(theme):
+    """The website's pulse line as an animated SVG: two heartbeats (medicine, green)
+    that turn into walking steps (machine, orange). It draws, holds, wipes from the
+    left and starts again, with a bright dot riding the tip. The label font is
+    embedded, so the SVG needs nothing from outside."""
+    import base64
+    t = THEMES[theme]
+    a, w = t["accent"], t["warm"]
+    mono = base64.b64encode((FONTS / "ibm-plex-mono-400.woff2").read_bytes()).decode()
+    ease = "cubic-bezier(.45,.05,.3,1)"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150" width="744" height="112" role="img" aria-label="A pulse line: two heartbeats labelled medicine turn into walking steps labelled machine">
+<style>
+@font-face{{font-family:"Plex";src:url(data:font/woff2;base64,{mono}) format("woff2")}}
+.base{{stroke:{t['line2']};stroke-width:1;stroke-dasharray:2 6}}
+.line{{fill:none;stroke:url(#ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation:sweep 5.4s {ease} infinite both}}
+.head{{fill:{a};offset-path:path("{PULSE}");offset-rotate:0deg;animation:head 5.4s {ease} infinite both}}
+.dot{{fill:{w};transform-box:fill-box;transform-origin:center;animation:arrive 5.4s ease-out infinite both}}
+.ring{{fill:none;stroke:{w};stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 5.4s ease-out infinite both}}
+text{{font:15px "Plex",ui-monospace,Menlo,monospace;letter-spacing:2.4px}}
+@keyframes sweep{{0%{{stroke-dashoffset:1}}55%,72%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:-1}}}}
+@keyframes head{{0%{{offset-distance:0%;opacity:1;fill:{a}}}22%{{fill:{a}}}32%{{fill:{w}}}55%{{offset-distance:100%;opacity:1;fill:{w}}}56%,100%{{offset-distance:100%;opacity:0}}}}
+@keyframes arrive{{0%,52%{{opacity:.3;transform:scale(1)}}56%{{opacity:1;transform:scale(1.6)}}63%{{transform:scale(1)}}90%{{opacity:1}}100%{{opacity:.3}}}}
+@keyframes ring{{0%,54%{{opacity:0;transform:scale(1)}}55%{{opacity:.8;transform:scale(1)}}78%,100%{{opacity:0;transform:scale(3.6)}}}}
+@media (prefers-reduced-motion:reduce){{.line,.dot,.ring{{animation:none}}.head{{display:none}}}}
+</style>
+<defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="{a}"/><stop offset=".44" stop-color="{a}"/><stop offset=".54" stop-color="{w}"/><stop offset="1" stop-color="{w}"/></linearGradient></defs>
+<line class="base" x1="0" y1="78" x2="1000" y2="78"/>
+<path class="line" pathLength="1" d="{PULSE}"/>
+<circle class="head" r="4.5"/>
+<circle class="ring" cx="984" cy="78" r="5"/>
+<circle class="dot" cx="984" cy="78" r="5"/>
+<text x="0" y="138" fill="{a}">MEDICINE</text>
+<text x="1000" y="138" fill="{w}" text-anchor="end">MACHINE</text>
+</svg>
+"""
+
+
 def picture(stub, alt, size, narrow_size=None, url=None, ext="png", extra=""):
     """HTML that shows the light or dark image to match the viewer's theme, and the wide or
     narrow one to match the screen. Width only: on a small screen the picture then shrinks
@@ -405,6 +449,14 @@ def main():
     check_files(p)
     written = set()
     html = ["<!-- Made by folio/build.py from folio/profile.json. Edit those, then run: python3 folio/build.py -->", ""]
+
+    # The website's pulse line, animated: heartbeats (medicine) into walking steps (machine).
+    for theme in THEMES:
+        name = f"pulse-{theme}.svg"
+        (OUT / name).write_text(pulse_svg(theme), encoding="utf-8")
+        written.add(name)
+    html.append('<p align="center">' + picture("pulse", "A pulse line: two heartbeats (medicine) that turn into walking steps (machine)", (744, 112), ext="svg") + "</p>")
+    html.append("")
 
     # Header: off by default, since the website already shows the photo, name and
     # facts. Set "header": true in profile.json to bring it back.
