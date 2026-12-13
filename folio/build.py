@@ -12,9 +12,10 @@ Run it from the repo folder after editing profile.json, a font or the photo:
     pip install pillow
     python3 folio/build.py
 
-The look follows falakpatel.com: the "night" theme in dark mode (near-black,
-soft blue #8ab4f8) and the "paper" theme in light mode (warm off-white, ink
-blue), Libre Baskerville for words and JetBrains Mono for the small labels.
+The look follows falakpatel.com: "dark" (near-black with mint #6fd6c4) in dark
+mode and "light" (cool clinic white with teal #0a6b62) in light mode, Cormorant
+Garamond for words and IBM Plex Mono for the small labels, and section numbers
+in large italic in the warm accent colour.
 Like the site, it stays plain: no code editor, no logo on the page (the ફ logo
 is only the site's tab icon).
 
@@ -44,18 +45,17 @@ PAGE = 744    # width of the wide images (computers)
 NARROW = 340  # width of the narrow images (phones)
 WIDE_FROM = 1012  # GitHub's breakpoint: from this screen width up, the wide images show
 
-# The two themes of falakpatel.com: "paper" for light mode, "night" for dark mode.
+# The two themes of falakpatel.com: "light" and "dark".
 THEMES = {
-    "light": {"name": "paper", "bg": "#f4efe4", "surface": "#ebe4d4", "code": "#efe9dc",
-              "line": "#ddd3c0", "line2": "#cbbfa8", "fg": "#1d1a15", "muted": "#5d5548",
-              "dim": "#a0957f", "accent": "#1f4a8a", "on_accent": "#ffffff", "warm": "#9c3b1a",
-              "k": "#1f4a8a", "s": "#8e3816", "c": "#8d8371", "n": "#8e3816", "t": "#2c5f6b", "f": "#1d1a15"},
-    "dark": {"name": "night", "bg": "#050505", "surface": "#0d0d0d", "code": "#090909",
-             "line": "#1f1f1f", "line2": "#2a2a2a", "fg": "#ededed", "muted": "#9e9e9e",
-             "dim": "#5c5c5c", "accent": "#8ab4f8", "on_accent": "#050505", "warm": "#e3b56f",
-             "k": "#8ab4f8", "s": "#e3b56f", "c": "#6f6f6f", "n": "#e3b56f", "t": "#b8cdf2", "f": "#ededed"},
+    "light": {"name": "light", "bg": "#f3f7f6", "surface": "#e8efed", "code": "#fbfdfc",
+              "line": "#d3dfdc", "line2": "#b9cbc7", "fg": "#0c1a1b", "muted": "#4b5f60",
+              "dim": "#7d9190", "accent": "#0a6b62", "on_accent": "#ffffff", "warm": "#c8402a",
+              "k": "#0a6b62", "s": "#c8402a", "c": "#7d9190", "n": "#c8402a", "t": "#0a6b62", "f": "#0c1a1b"},
+    "dark": {"name": "dark", "bg": "#070b0b", "surface": "#0e1515", "code": "#0b1111",
+             "line": "#1a2525", "line2": "#263434", "fg": "#e4eeec", "muted": "#95a8a6",
+             "dim": "#728786", "accent": "#6fd6c4", "on_accent": "#04201c", "warm": "#ff8a6a",
+             "k": "#6fd6c4", "s": "#ff8a6a", "c": "#728786", "n": "#ff8a6a", "t": "#6fd6c4", "f": "#e4eeec"},
 }
-
 
 def mix(a, b, amount):
     """Blend colour a towards colour b (amount 0 to 1). Colours are '#rrggbb'."""
@@ -68,11 +68,15 @@ def mix(a, b, amount):
 
 @lru_cache(maxsize=None)
 def font(style, size, weight=400):
-    """style: "serif", "italic" or "mono". size is in screen pixels."""
-    name = {"serif": "LibreBaskerville.ttf", "italic": "LibreBaskerville-Italic.ttf",
-            "mono": "JetBrainsMono.ttf"}[style]
-    f = ImageFont.truetype(str(FONTS / name), round(size * S))
-    f.set_variation_by_axes([weight])  # both are variable fonts with one axis: weight
+    """style: "serif", "italic" or "mono". size is in screen pixels.
+    Cormorant Garamond runs small, so serif text is drawn 18% larger and one
+    step heavier than asked; IBM Plex Mono comes as two files (400 and 500)."""
+    if style == "mono":
+        f = ImageFont.truetype(str(FONTS / ("IBMPlexMono-Medium.ttf" if weight >= 500 else "IBMPlexMono-Regular.ttf")), round(size * S))
+        return f
+    name = {"serif": "CormorantGaramond.ttf", "italic": "CormorantGaramond-Italic.ttf"}[style]
+    f = ImageFont.truetype(str(FONTS / name), round(size * 1.18 * S))
+    f.set_variation_by_axes([min(700, weight + 100)])  # variable font, one axis: weight
     return f
 
 
@@ -190,7 +194,6 @@ def draw_header(theme, narrow):
     p = PROFILE
     w = NARROW if narrow else PAGE
     probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    first, middle, last = p["name"].split(" ", 2)
     bar = 48 if not narrow else 46
 
     if not narrow:
@@ -237,8 +240,8 @@ def draw_header(theme, narrow):
     d.ellipse((cx * S - ring, cy * S - ring, cx * S + ring, cy * S + ring), outline=t["accent"], width=round(1.25 * S))
     img.alpha_composite(photo, (cx * S - photo_d * S // 2, cy * S - photo_d * S // 2))
 
-    # Name: first and last name upright, the middle name in italic and quieter, as on the site.
-    parts = [(first + " ", name_f, t["fg"]), (middle, ital_f, t["muted"]), (" " + last, name_f, t["fg"])]
+    # Name, upright, as on the site.
+    parts = [(p["name"], name_f, t["fg"])]
     total = sum(d.textlength(s, font=f) for s, f, _ in parts)
     if total > (w - (tx if not narrow else 24) - 24) * S:
         raise SystemExit("The name is too wide for the header. Make it shorter in profile.json.")
@@ -290,15 +293,15 @@ def draw_pill(label, kind, theme, colour=None):
 
 
 def draw_label(number, text, count, theme, w):
-    """Section heading like the site's: a small number in the accent colour, then the name."""
+    """Section heading like the site's: a large italic number in the warm colour, then the name."""
     t = THEMES[theme]
     h = 46
     img, d = canvas(w, h)
-    nf, tf, cf = font("mono", 11.5), font("serif", 19), font("mono", 11)
+    nf, tf, cf = font("italic", 22, 500), font("serif", 22, 500), font("mono", 11)
     y = 30 * S
     x = 6 * S
-    d.text((x, y), number, font=nf, fill=t["accent"], anchor="ls")
-    x += d.textlength(number, font=nf) + 12 * S
+    d.text((x, y), number, font=nf, fill=t["warm"], anchor="ls")
+    x += d.textlength(number, font=nf) + 10 * S
     d.text((x, y), text, font=tf, fill=t["fg"], anchor="ls")
     x += d.textlength(text, font=tf) + 16 * S
     cw = d.textlength(count, font=cf)
@@ -391,7 +394,7 @@ def check_files(p):
     missing = [f"assets/icons/{icon}-{theme}.svg" for icon, _, _ in p["about"] for theme in THEMES
                if not (ROOT / "assets" / "icons" / f"{icon}-{theme}.svg").exists()]
     needed = [FOLIO / p["photo"]] + [FONTS / n for n in (
-        "LibreBaskerville.ttf", "LibreBaskerville-Italic.ttf", "JetBrainsMono.ttf")]
+        "CormorantGaramond.ttf", "CormorantGaramond-Italic.ttf", "IBMPlexMono-Regular.ttf", "IBMPlexMono-Medium.ttf")]
     missing += [str(f.relative_to(ROOT)) for f in needed if not f.exists()]
     if missing:
         raise SystemExit("Missing files:\n  " + "\n  ".join(sorted(set(missing))))

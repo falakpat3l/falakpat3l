@@ -1,5 +1,5 @@
 {
-  "name": "Falak Ameesh Patel",
+  "name": "Falak Patel",
   "role": "Pharmacist and medical device engineer",
   "bio": "I make small health tools that work offline and keep your data on your phone, and I designed StrideMate, a walking-assist exoskeleton. I study why working medical devices stall before they reach patients.",
   "creds": [
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "label": "More code",
+      "label": "Also built",
       "count": "6 repos",
       "projects": [
         {
