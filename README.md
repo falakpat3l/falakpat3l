@@ -1,7 +1,5 @@
 <!-- Made by folio/build.py from folio/profile.json. Edit those, then run: python3 folio/build.py -->
 
-<p align="center"><picture><source media="(min-width: 1012px) and (prefers-color-scheme: dark)" srcset="assets/folio/header-wide-dark.png" width="744" /><source media="(min-width: 1012px)" srcset="assets/folio/header-wide-light.png" width="744" /><source media="(prefers-color-scheme: dark)" srcset="assets/folio/header-narrow-dark.png" /><img src="assets/folio/header-narrow-light.png" alt="Falak Patel. Pharmacist and medical device engineer. I make small health tools that work offline and keep your data on your phone, and I designed StrideMate, a walking-assist exoskeleton. I study why working medical devices stall before they reach patients. M.Tech: Medical Device Innovation, IIT Hyderabad. B.Pharm: SPPU, and a registered pharmacist. Based in: Bharuch, Gujarat." width="340" /></picture></p>
-
 <p align="center">
   <a href="https://falakpatel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/folio/link-web-dark.png" /><img src="assets/folio/link-web-light.png" alt="Website" width="104" /></picture></a>
   <a href="https://linkedin.com/in/falak-pat3l"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/folio/link-linkedin-dark.png" /><img src="assets/folio/link-linkedin-light.png" alt="LinkedIn" width="112" /></picture></a>

@@ -406,13 +406,15 @@ def main():
     written = set()
     html = ["<!-- Made by folio/build.py from folio/profile.json. Edit those, then run: python3 folio/build.py -->", ""]
 
-    # Header: photo, name, role and the facts, in a frame like the top of the website.
-    for theme in THEMES:
-        wide = save(draw_header(theme, False), f"header-wide-{theme}.png", written)
-        narrow = save(draw_header(theme, True), f"header-narrow-{theme}.png", written)
-    facts = ". ".join(f"{k}: {v}" for k, v in p["creds"])
-    html.append('<p align="center">' + picture("header", f'{p["name"]}. {p["role"]}. {p["bio"]} {facts}.', wide, narrow) + "</p>")
-    html.append("")
+    # Header: off by default, since the website already shows the photo, name and
+    # facts. Set "header": true in profile.json to bring it back.
+    if p.get("header"):
+        for theme in THEMES:
+            wide = save(draw_header(theme, False), f"header-wide-{theme}.png", written)
+            narrow = save(draw_header(theme, True), f"header-narrow-{theme}.png", written)
+        facts = ". ".join(f"{k}: {v}" for k, v in p["creds"])
+        html.append('<p align="center">' + picture("header", f'{p["name"]}. {p["role"]}. {p["bio"]} {facts}.', wide, narrow) + "</p>")
+        html.append("")
 
     # Links as small outlined buttons.
     pills = []
