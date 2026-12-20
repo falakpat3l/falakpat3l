@@ -384,23 +384,18 @@ def pulse_svg(theme):
     that turn into walking steps (machine, orange). It runs like a hospital monitor
     that never stops: a bright pen writes the line from left to right, a small gap
     just ahead of it clears the last pass, and at the end it starts again at the
-    left, so the line never goes blank. The label font is embedded, so the SVG
-    needs nothing from outside."""
-    import base64
+    left, so the line never goes blank."""
     t = THEMES[theme]
     a, w = t["accent"], t["warm"]
-    mono = base64.b64encode((FONTS / "ibm-plex-mono-400.woff2").read_bytes()).decode()
     t_ = "5s"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150" width="744" height="112" role="img" aria-label="A pulse line: two heartbeats labelled medicine turn into walking steps labelled machine">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 120" width="744" height="89" role="img" aria-label="A pulse line: two heartbeats that turn into walking steps">
 <style>
-@font-face{{font-family:"Plex";src:url(data:font/woff2;base64,{mono}) format("woff2")}}
 .base{{stroke:{t['line2']};stroke-width:1;stroke-dasharray:2 6}}
 .line{{fill:none;stroke:url(#ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 2;animation:pen {t_} linear infinite}}
 .old{{animation-name:tail}}
 .head{{fill:{a};offset-path:path("{PULSE}");offset-rotate:0deg;animation:head {t_} linear infinite}}
 .dot{{fill:{w};transform-box:fill-box;transform-origin:center;animation:arrive {t_} ease-out infinite}}
 .ring{{fill:none;stroke:{w};stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring {t_} ease-out infinite}}
-text{{font:15px "Plex",ui-monospace,Menlo,monospace;letter-spacing:2.4px}}
 @keyframes pen{{from{{stroke-dashoffset:1}}to{{stroke-dashoffset:0}}}}
 @keyframes tail{{from{{stroke-dashoffset:-.03}}to{{stroke-dashoffset:-1.03}}}}
 @keyframes head{{0%{{offset-distance:0%;fill:{a}}}46%{{fill:{a}}}54%{{fill:{w}}}100%{{offset-distance:100%;fill:{w}}}}}
@@ -415,8 +410,6 @@ text{{font:15px "Plex",ui-monospace,Menlo,monospace;letter-spacing:2.4px}}
 <circle class="head" r="4.5"/>
 <circle class="ring" cx="984" cy="78" r="5"/>
 <circle class="dot" cx="984" cy="78" r="5"/>
-<text x="0" y="138" fill="{a}">MEDICINE</text>
-<text x="1000" y="138" fill="{w}" text-anchor="end">MACHINE</text>
 </svg>
 """
 
@@ -460,7 +453,7 @@ def main():
         name = f"pulse-{theme}.svg"
         (OUT / name).write_text(pulse_svg(theme), encoding="utf-8")
         written.add(name)
-    html.append('<p align="center">' + picture("pulse", "A pulse line: two heartbeats (medicine) that turn into walking steps (machine)", (744, 112), ext="svg") + "</p>")
+    html.append('<p align="center">' + picture("pulse", "A pulse line: two heartbeats that turn into walking steps", (744, 89), ext="svg") + "</p>")
     html.append("")
 
     # Header: off by default, since the website already shows the photo, name and
