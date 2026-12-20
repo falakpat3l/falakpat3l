@@ -449,11 +449,13 @@ def main():
     html = ["<!-- Made by folio/build.py from folio/profile.json. Edit those, then run: python3 folio/build.py -->", ""]
 
     # The website's pulse line, animated: heartbeats (medicine) into walking steps (machine).
+    # The file name carries a version: GitHub keeps showing an old picture at the same
+    # address for a long time, so a new name makes every viewer get the new line at once.
     for theme in THEMES:
-        name = f"pulse-{theme}.svg"
+        name = f"pulse-v3-{theme}.svg"
         (OUT / name).write_text(pulse_svg(theme), encoding="utf-8")
         written.add(name)
-    html.append('<p align="center">' + picture("pulse", "A pulse line: two heartbeats that turn into walking steps", (744, 89), ext="svg") + "</p>")
+    html.append('<p align="center">' + picture("pulse-v3", "A pulse line: two heartbeats that turn into walking steps", (744, 89), ext="svg") + "</p>")
     html.append("")
 
     # Header: off by default, since the website already shows the photo, name and
