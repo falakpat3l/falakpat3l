@@ -374,9 +374,61 @@ def draw_row(p, theme, w, narrow):
 
 # ---------------------------------------------------------------- pulse line
 
-PULSE = ("M0 78 H40 q15 -12 30 0 h16 l6 9 l9 -66 l9 80 l7 -23 h24 q26 -20 52 0 H290 q15 -12 30 0 h16 l6 9 l9 -66 "
-         "l9 80 l7 -23 h24 q26 -20 52 0 H520 v-34 h40 v34 h44 v-34 h48 v34 h40 v-34 h52 v34 h40 v-34 h52 v34 h40 "
-         "v-34 h52 v34 h40 H984")
+def monitor_line(W=1000, beat_w=76.5, step_up=26, step_down=28):
+    """The same shape the website draws: narrow heartbeats spread across the left half,
+    walking steps across the right half, from the left edge to the right edge.
+    Returns the path, where the colour changes (x), and those points as fractions of
+    the path's length, so the pen's head can change colour at the right moment."""
+    beat = [("q", 7.5, -12, 15, 0), ("h", 8), ("l", 3, 9), ("l", 4.5, -66), ("l", 4.5, 80),
+            ("l", 3.5, -23), ("h", 12), ("q", 13, -20, 26, 0)]
+    split = W * 0.52
+    n = max(1, int((split - 10) // (beat_w * 1.25)))
+    gap = (split - 10 - n * beat_w) / n
+    cmds = [("M", 0, 78)]
+    pos = 5 + gap / 2
+    for _ in range(n):
+        cmds.append(("H", pos))
+        cmds += beat
+        pos += beat_w + gap
+    start = split + 6
+    m = max(1, int((W - 30 - start) // (step_up + step_down)))
+    cmds.append(("H", start))
+    for _ in range(m):
+        cmds += [("v", -46), ("h", step_up), ("v", 46), ("h", step_down)]
+    cmds.append(("H", W))
+
+    # Walk the path once to measure it
+    x = y = 0.0
+    pts = []
+    for c in cmds:
+        k = c[0]
+        if k == "M": x, y = c[1], c[2]; pts.append((x, y)); continue
+        if k == "H": seg = [(c[1], y)]
+        elif k == "h": seg = [(x + c[1], y)]
+        elif k == "v": seg = [(x, y + c[1])]
+        elif k == "l": seg = [(x + c[1], y + c[2])]
+        else:
+            cx, cy, ex, ey = x + c[1], y + c[2], x + c[3], y + c[4]
+            seg = [((1-t)**2*x + 2*(1-t)*t*cx + t*t*ex, (1-t)**2*y + 2*(1-t)*t*cy + t*t*ey)
+                   for t in [i / 12 for i in range(1, 13)]]
+        pts += seg
+        x, y = seg[-1]
+    run, total = [0.0], 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        total += ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+        run.append(total)
+    def frac(xc):
+        for (px, _), r in zip(pts, run):
+            if px >= xc: return r / total
+        return 1.0
+    ca, cb = split - 12, split + 10
+    fmt = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
+    d = " ".join(c[0] + " ".join(fmt(v) for v in c[1:]) if c[0] in "MHhvlq" else "" for c in cmds)
+    d = d.replace("M0 78", "M0 78")
+    return d, ca / W, cb / W, frac(ca), frac(cb)
+
+
+PULSE, INK_A, INK_B, HEAD_A, HEAD_B = monitor_line()
 
 
 def pulse_svg(theme):
@@ -384,32 +436,26 @@ def pulse_svg(theme):
     that turn into walking steps (machine, orange). It runs like a hospital monitor
     that never stops: a bright pen writes the line from left to right, a small gap
     just ahead of it clears the last pass, and at the end it starts again at the
-    left, so the line never goes blank."""
+    left, so the line never goes blank. It fills the README from edge to edge."""
     t = THEMES[theme]
     a, w = t["accent"], t["warm"]
-    t_ = "5s"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 120" width="744" height="89" role="img" aria-label="A pulse line: two heartbeats that turn into walking steps">
+    t_ = "6s"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 120" width="1000" height="120" role="img" aria-label="A pulse line: two heartbeats that turn into walking steps">
 <style>
 .base{{stroke:{t['line2']};stroke-width:1;stroke-dasharray:2 6}}
 .line{{fill:none;stroke:url(#ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 2;animation:pen {t_} linear infinite}}
 .old{{animation-name:tail}}
 .head{{fill:{a};offset-path:path("{PULSE}");offset-rotate:0deg;animation:head {t_} linear infinite}}
-.dot{{fill:{w};transform-box:fill-box;transform-origin:center;animation:arrive {t_} ease-out infinite}}
-.ring{{fill:none;stroke:{w};stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring {t_} ease-out infinite}}
 @keyframes pen{{from{{stroke-dashoffset:1}}to{{stroke-dashoffset:0}}}}
 @keyframes tail{{from{{stroke-dashoffset:-.03}}to{{stroke-dashoffset:-1.03}}}}
-@keyframes head{{0%{{offset-distance:0%;fill:{a}}}46%{{fill:{a}}}54%{{fill:{w}}}100%{{offset-distance:100%;fill:{w}}}}}
-@keyframes arrive{{0%{{transform:scale(1.6)}}12%,100%{{transform:scale(1)}}}}
-@keyframes ring{{0%{{opacity:.8;transform:scale(1)}}30%,100%{{opacity:0;transform:scale(3.6)}}}}
-@media (prefers-reduced-motion:reduce){{.line,.dot,.ring{{animation:none}}.head{{display:none}}}}
+@keyframes head{{0%{{offset-distance:0%;fill:{a}}}{HEAD_A*100:.1f}%{{fill:{a}}}{HEAD_B*100:.1f}%{{fill:{w}}}100%{{offset-distance:100%;fill:{w}}}}}
+@media (prefers-reduced-motion:reduce){{.line{{animation:none}}.head{{display:none}}}}
 </style>
-<defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="{a}"/><stop offset=".44" stop-color="{a}"/><stop offset=".54" stop-color="{w}"/><stop offset="1" stop-color="{w}"/></linearGradient></defs>
+<defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="{a}"/><stop offset="{INK_A:.4f}" stop-color="{a}"/><stop offset="{INK_B:.4f}" stop-color="{w}"/><stop offset="1" stop-color="{w}"/></linearGradient></defs>
 <line class="base" x1="0" y1="78" x2="1000" y2="78"/>
 <path class="line" pathLength="1" d="{PULSE}"/>
 <path class="line old" pathLength="1" d="{PULSE}"/>
 <circle class="head" r="4.5"/>
-<circle class="ring" cx="984" cy="78" r="5"/>
-<circle class="dot" cx="984" cy="78" r="5"/>
 </svg>
 """
 
@@ -452,10 +498,10 @@ def main():
     # The file name carries a version: GitHub keeps showing an old picture at the same
     # address for a long time, so a new name makes every viewer get the new line at once.
     for theme in THEMES:
-        name = f"pulse-v3-{theme}.svg"
+        name = f"pulse-v4-{theme}.svg"
         (OUT / name).write_text(pulse_svg(theme), encoding="utf-8")
         written.add(name)
-    html.append('<p align="center">' + picture("pulse-v3", "A pulse line: two heartbeats that turn into walking steps", (744, 89), ext="svg") + "</p>")
+    html.append('<p align="center">' + picture("pulse-v4", "A pulse line: heartbeats that turn into walking steps", ("100%", None), ext="svg") + "</p>")
     html.append("")
 
     # Header: off by default, since the website already shows the photo, name and

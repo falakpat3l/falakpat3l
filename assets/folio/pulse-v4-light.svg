@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 120" width="1000" height="120" role="img" aria-label="A pulse line: two heartbeats that turn into walking steps">
+<style>
+.base{stroke:#b9cbc7;stroke-width:1;stroke-dasharray:2 6}
+.line{fill:none;stroke:url(#ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 2;animation:pen 6s linear infinite}
+.old{animation-name:tail}
+.head{fill:#0a6b62;offset-path:path("M0 78 H17.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H119.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H221.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H323.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H425.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H526 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 H1000");offset-rotate:0deg;animation:head 6s linear infinite}
+@keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tail{from{stroke-dashoffset:-.03}to{stroke-dashoffset:-1.03}}
+@keyframes head{0%{offset-distance:0%;fill:#0a6b62}53.8%{fill:#0a6b62}56.5%{fill:#c8402a}100%{offset-distance:100%;fill:#c8402a}}
+@media (prefers-reduced-motion:reduce){.line{animation:none}.head{display:none}}
+</style>
+<defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#0a6b62"/><stop offset="0.5080" stop-color="#0a6b62"/><stop offset="0.5300" stop-color="#c8402a"/><stop offset="1" stop-color="#c8402a"/></linearGradient></defs>
+<line class="base" x1="0" y1="78" x2="1000" y2="78"/>
+<path class="line" pathLength="1" d="M0 78 H17.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H119.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H221.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H323.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H425.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H526 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 H1000"/>
+<path class="line old" pathLength="1" d="M0 78 H17.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H119.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H221.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H323.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H425.8 q7.5 -12 15 0 h8 l3 9 l4.5 -66 l4.5 80 l3.5 -23 h12 q13 -20 26 0 H526 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 v-46 h26 v46 h28 H1000"/>
+<circle class="head" r="4.5"/>
+</svg>

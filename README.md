@@ -1,6 +1,6 @@
 <!-- Made by folio/build.py from folio/profile.json. Edit those, then run: python3 folio/build.py -->
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/folio/pulse-v3-dark.svg" /><img src="assets/folio/pulse-v3-light.svg" alt="A pulse line: two heartbeats that turn into walking steps" width="744" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/folio/pulse-v4-dark.svg" /><img src="assets/folio/pulse-v4-light.svg" alt="A pulse line: heartbeats that turn into walking steps" width="100%" /></picture></p>
 
 <p align="center">
   <a href="https://falakpatel.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/folio/link-web-dark.png" /><img src="assets/folio/link-web-light.png" alt="Website" width="104" /></picture></a>
