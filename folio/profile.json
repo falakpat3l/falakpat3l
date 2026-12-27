@@ -57,13 +57,13 @@
       "count": "6 repos",
       "projects": [
         {
-          "id": "aushadhi-drishti",
-          "repo": "aushadhi-drishti",
-          "title": "aushadhi-drishti",
-          "text": "An open map of medicine access across India's 776 districts, built only from public data.",
-          "tag": "wip",
-          "status": "work in progress",
-          "state": "proto"
+          "id": "svaparnum",
+          "repo": "svaparnum",
+          "title": "Svaparnum",
+          "text": "Where the world's medicine goes, and where it doesn't reach: an open map built only from public data.",
+          "tag": "v3.0",
+          "status": "web",
+          "state": "active"
         },
         {
           "id": "qr-nfc",
