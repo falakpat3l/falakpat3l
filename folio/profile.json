@@ -21,8 +21,17 @@
   "sections": [
     {
       "label": "Health tools",
-      "count": "3 projects",
+      "count": "4 projects",
       "projects": [
+        {
+          "id": "svaparnum",
+          "repo": "svaparnum",
+          "title": "Svaparnum",
+          "text": "Where the world's medicine goes, and where it doesn't reach: an open map built only from public data.",
+          "tag": "v3.0",
+          "status": "web",
+          "state": "active"
+        },
         {
           "id": "padachar",
           "repo": "padachar",
@@ -37,7 +46,7 @@
           "repo": "anukalpa",
           "title": "anukalpa",
           "text": "Type an Indian medicine brand or a salt and see the generic name to ask for, in India, the US, Canada and the EU.",
-          "tag": "v0.2.1",
+          "tag": "v0.3.0",
           "status": "web + Android",
           "state": "active"
         },
@@ -45,8 +54,8 @@
           "id": "device-class",
           "repo": "device-class",
           "title": "Device Class Finder",
-          "text": "Answer a few plain questions and see a medical device's likely risk class (A to D) under India's Medical Device Rules, 2017.",
-          "tag": "v0.2.1",
+          "text": "Answer a few plain questions and see the likely risk class (A to D) of a medical device or lab test under India's Medical Devices Rules, 2017.",
+          "tag": "v0.3.0",
           "status": "web + Android",
           "state": "active"
         }
@@ -54,17 +63,8 @@
     },
     {
       "label": "Also built",
-      "count": "6 repos",
+      "count": "5 repos",
       "projects": [
-        {
-          "id": "svaparnum",
-          "repo": "svaparnum",
-          "title": "Svaparnum",
-          "text": "Where the world's medicine goes, and where it doesn't reach: an open map built only from public data.",
-          "tag": "v3.0",
-          "status": "web",
-          "state": "active"
-        },
         {
           "id": "qr-nfc",
           "repo": "qr-nfc-clinical-trials",
@@ -158,7 +158,7 @@
     [
       "ai",
       "Now",
-      "building privacy-first health tech: padachar (offline step tracker, in Play closed testing), anukalpa (brand to generic finder), Device Class Finder and an e-paper health watch"
+      "building privacy-first health tech: Svaparnum (open map of where medicine goes), padachar (offline step tracker, in Play closed testing), anukalpa (brand to generic finder), Device Class Finder and an e-paper health watch"
     ],
     [
       "interests",
